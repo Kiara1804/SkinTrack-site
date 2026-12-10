@@ -1,0 +1,496 @@
+// Styles globaux SkinTrack
+:root {
+  --cream: #{$cream};
+  --sand: #{$sand};
+  --pure: #{$pure};
+  --teal: #{$teal};
+  --turquoise: #{$turquoise};
+  --copper: #{$copper};
+  --ok: #{$ok};
+  --watch: #{$watch};
+  --crit: #{$crit};
+
+  --font-serif: #{$serif-font-family};
+  --font-mono: #{$mono-font-family};
+
+  // Teal profond décliné en opacités (texte, bordures)
+  --ink-85: rgba(10, 61, 66, 0.85);
+  --ink-80: rgba(10, 61, 66, 0.8);
+  --ink-75: rgba(10, 61, 66, 0.75);
+  --ink-70: rgba(10, 61, 66, 0.7);
+  --ink-65: rgba(10, 61, 66, 0.65);
+  --line: rgba(10, 61, 66, 0.15);
+  --line-soft: rgba(10, 61, 66, 0.1);
+  --line-strong: rgba(10, 61, 66, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--cream);
+  color: var(--teal);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(42, 157, 143, 0.2);
+  color: var(--teal);
+}
+
+// Quasar impose des tailles et interlignages par défaut aux titres : on repart de zéro
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--teal);
+  font-size: inherit;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+// ---------- Typographie ----------
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Mise en page ----------
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+
+  @media (min-width: 640px) {
+    padding: 0 24px;
+  }
+  @media (min-width: 1024px) {
+    padding: 0 32px;
+  }
+}
+
+.section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--line-soft);
+  scroll-margin-top: 72px;
+
+  @media (min-width: 1024px) {
+    padding: 112px 0;
+  }
+
+  &--cream {
+    background: var(--cream);
+  }
+  &--white {
+    background: var(--pure);
+  }
+}
+
+.section-head {
+  max-width: 768px;
+  margin-bottom: 48px;
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 3.2vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 20px;
+  }
+
+  .intro {
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.625;
+    color: var(--ink-80);
+  }
+}
+
+// Sur-titre cuivre (« 01 · Le constat clinique… »)
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--copper);
+  margin-bottom: 12px;
+
+  @media (min-width: 640px) {
+    font-size: 0.875rem;
+  }
+}
+
+// Petit libellé coloré au-dessus d'un titre de carte
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+
+  &--copper {
+    color: var(--copper);
+  }
+  &--turquoise {
+    color: var(--turquoise);
+  }
+  &--muted {
+    color: var(--ink-75);
+  }
+}
+
+// ---------- Cartes ----------
+.panel {
+  background: var(--pure);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  &--cream {
+    background: var(--cream);
+  }
+  &--strong {
+    border-color: var(--line-strong);
+  }
+}
+
+// Puce ronde devant un élément de liste
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.bullets {
+  display: grid;
+  gap: 10px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: var(--ink-85);
+  }
+
+  .dot {
+    margin-top: 8px;
+  }
+}
+
+// Petit carré blanc qui contient une icône
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--pure);
+  border: 1px solid var(--line-strong);
+  color: var(--teal);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// ---------- Boutons ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--teal);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &--dark {
+    background: var(--teal);
+    color: var(--pure);
+
+    &:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+    }
+  }
+
+  &--light {
+    background: var(--pure);
+    color: var(--teal);
+    border-color: rgba(10, 61, 66, 0.3);
+
+    &:hover {
+      background: var(--sand);
+      border-color: var(--teal);
+    }
+  }
+
+  &--sm {
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Sélecteur segmenté (onglets compacts)
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--pure);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink-80);
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      color: var(--teal);
+      background: var(--cream);
+    }
+
+    &.is-active {
+      background: var(--teal);
+      color: var(--pure);
+    }
+
+    &.is-alert {
+      background: var(--crit);
+      color: var(--pure);
+    }
+  }
+}
+
+// Apparition au scroll (directive v-reveal)
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  transition-delay: var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- Champs de formulaire (q-input / q-select) ----------
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.st-field.q-field--outlined {
+  .q-field__control {
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--cream);
+
+    &::before {
+      border-color: rgba(10, 61, 66, 0.25);
+    }
+
+    &::after {
+      border-width: 1px !important;
+    }
+  }
+
+  &.q-field--focused .q-field__control::after {
+    border-color: var(--turquoise);
+    border-width: 1px;
+    transform: none;
+  }
+
+  &.q-field--dense .q-field__control,
+  &.q-field--dense .q-field__marginal {
+    height: auto;
+    min-height: 42px;
+  }
+
+  .q-field__native,
+  .q-field__input {
+    min-height: 42px;
+    padding: 10px 0;
+    font-size: 0.875rem;
+    color: var(--teal);
+    line-height: 1.4;
+
+    &::placeholder {
+      color: rgba(10, 61, 66, 0.4);
+      opacity: 1;
+    }
+  }
+
+  textarea.q-field__native {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .q-field__marginal {
+    height: 42px;
+    color: var(--ink-70);
+  }
+
+  .q-field__bottom {
+    padding: 4px 2px 0;
+    font-size: 0.75rem;
+  }
+
+  &.q-field--error .q-field__control::before {
+    border-color: var(--crit);
+  }
+
+  &.is-mono .q-field__native {
+    font-family: var(--font-mono);
+  }
+}
+
+.st-menu .q-item {
+  min-height: 40px;
+  font-size: 0.875rem;
+  color: var(--teal);
+}
+
+// Carte « bénéficiaire / axe RSE » : en-tête coloré, titre serif, liste à puces
+.feature-grid {
+  display: grid;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+
+  @media (min-width: 640px) {
+    padding: 28px;
+  }
+
+  h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.375;
+  }
+}
+
+.feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  .icon-tile {
+    width: 40px;
+    height: 40px;
+    border-color: var(--line);
+  }
+}
+
+.feature-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.feature .bullets {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
